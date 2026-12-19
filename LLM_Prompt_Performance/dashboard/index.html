@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Prompt Performance Analytics — Dashboard by Sweta Das</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient glow layers -->
+  <div class="ambient ambient-1" aria-hidden="true"></div>
+  <div class="ambient ambient-2" aria-hidden="true"></div>
+  <div class="ambient ambient-3" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header / Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">LLM Prompt Analytics</span>
+          <span class="brand-sub">SQL Server 2022 · Sweta Das</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Dashboard sections">
+        <button class="nav-tab active" data-tab="overview" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          Overview
+        </button>
+        <button class="nav-tab" data-tab="models" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          Models Lab
+        </button>
+        <button class="nav-tab" data-tab="explorer" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          SQL Explorer
+        </button>
+        <button class="nav-tab" data-tab="schema" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+          Schema &amp; Objects
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="live-pill" title="Backed by live parsed SQL dataset">
+          <span class="live-dot"></span>
+          <span>573 Records</span>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="Toggle Light/Dark theme" aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- ==================== OVERVIEW TAB ==================== -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="hero">
+          <div class="hero-left">
+            <div class="eyebrow">
+              <span>Database Analytics Studio</span>
+              <span class="sep">·</span>
+              <span>Author: Sweta Das (MCA Graduate)</span>
+            </div>
+            <h1>LLM Prompt Performance<br /><span class="gradient-text">Intelligence Dashboard</span></h1>
+            <p class="hero-desc">
+              Interactive visual analytics powered directly by the normalized 10-table SQL Server schema,
+              6 analytical views, 40 queries, and 573 real dataset rows.
+            </p>
+          </div>
+          <div class="hero-meta-grid">
+            <div class="mini-stat">
+              <span class="mini-stat-num">10</span>
+              <span class="mini-stat-label">Tables</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-num">6</span>
+              <span class="mini-stat-label">SQL Views</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-num">40</span>
+              <span class="mini-stat-label">Queries</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-num">15</span>
+              <span class="mini-stat-label">SP / Fn / Trg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Interactive Filter Bar -->
+        <div class="filter-bar glass">
+          <div class="filter-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <span>Filters</span>
+          </div>
+          <div class="filter-controls">
+            <label class="select-wrap">
+              <span>Model</span>
+              <select id="filterModel"><option value="all">All Models</option></select>
+            </label>
+            <label class="select-wrap">
+              <span>Category</span>
+              <select id="filterCategory"><option value="all">All Categories</option></select>
+            </label>
+            <label class="select-wrap">
+              <span>Device</span>
+              <select id="filterDevice"><option value="all">All Devices</option></select>
+            </label>
+            <label class="select-wrap">
+              <span>Rating</span>
+              <select id="filterRating">
+                <option value="all">All Ratings</option>
+                <option value="5">5 Stars</option>
+                <option value="4">4+ Stars</option>
+                <option value="3">3 Stars &amp; below</option>
+              </select>
+            </label>
+          </div>
+          <div class="filter-right">
+            <span id="filterSummary" class="filter-count">Showing 70 of 70 prompts</span>
+            <button id="resetFilters" class="btn-ghost" type="button">Reset</button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <!-- Primary Charts Row -->
+        <div class="grid-2">
+          <article class="card glass">
+            <div class="card-head">
+              <div>
+                <h2>Model Performance Comparison</h2>
+                <p class="card-sub">Compare AI models across key SQL performance metrics</p>
+              </div>
+              <div class="segmented" id="modelMetricToggle">
+                <button class="seg-btn active" data-metric="rating">Rating</button>
+                <button class="seg-btn" data-metric="latency">Latency</button>
+                <button class="seg-btn" data-metric="tokens">Tokens</button>
+                <button class="seg-btn" data-metric="cost">Cost</button>
+              </div>
+            </div>
+            <div id="chartModelComparison" class="chart-box"></div>
+          </article>
+
+          <article class="card glass">
+            <div class="card-head">
+              <div>
+                <h2>Token Consumption Trend</h2>
+                <p class="card-sub">Daily input &amp; output token volume across prompt history</p>
+              </div>
+              <div class="legend-inline">
+                <span class="leg"><i style="background: var(--accent-indigo)"></i>Input</span>
+                <span class="leg"><i style="background: var(--accent-teal)"></i>Output</span>
+              </div>
+            </div>
+            <div id="chartTokenTrend" class="chart-box"></div>
+          </article>
+        </div>
+
+        <!-- Secondary Charts Row -->
+        <div class="grid-3">
+          <article class="card glass span-2">
+            <div class="card-head">
+              <div>
+                <h2>Category Performance Matrix</h2>
+                <p class="card-sub">Prompt volume, average latency &amp; satisfaction per category</p>
+              </div>
+              <span class="badge-subtle">vw_CategoryStatistics</span>
+            </div>
+            <div id="chartCategories" class="chart-box"></div>
+          </article>
+
+          <article class="card glass">
+            <div class="card-head">
+              <div>
+                <h2>Feedback Sentiment</h2>
+                <p class="card-sub">Distribution of user ratings &amp; feedback tags</p>
+              </div>
+            </div>
+            <div id="chartFeedback" class="chart-box"></div>
+          </article>
+        </div>
+
+        <!-- Bottom Analytics Row -->
+        <div class="grid-3">
+          <article class="card glass">
+            <div class="card-head">
+              <div>
+                <h2>Device Breakdown</h2>
+                <p class="card-sub">Sessions across client devices</p>
+              </div>
+            </div>
+            <div id="chartDevices" class="chart-box chart-compact"></div>
+          </article>
+
+          <article class="card glass">
+            <div class="card-head">
+              <div>
+                <h2>User Roles Activity</h2>
+                <p class="card-sub">Prompts submitted by user role</p>
+              </div>
+            </div>
+            <div id="chartRoles" class="chart-box chart-compact"></div>
+          </article>
+
+          <article class="card glass">
+            <div class="card-head">
+              <div>
+                <h2>Popular Prompt Tags</h2>
+                <p class="card-sub">Most frequently applied tags</p>
+              </div>
+            </div>
+            <div id="chartTags" class="chart-box chart-compact"></div>
+          </article>
+        </div>
+
+        <!-- Top Rated Prompts Snapshot -->
+        <article class="card glass">
+          <div class="card-head">
+            <div>
+              <h2>Featured Prompt Interactions</h2>
+              <p class="card-sub">Click any row to inspect the full prompt, AI response, tokens, latency, and rating</p>
+            </div>
+            <button class="btn-outline" data-goto-tab="explorer" type="button">Open Full SQL Explorer →</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="recentPromptsTable"></table>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== MODELS LAB TAB ==================== -->
+      <section id="tab-models" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">AI Model Benchmarking</div>
+            <h1>Models Lab &amp; <span class="gradient-text">Cost Efficiency</span></h1>
+            <p class="hero-desc">Evaluate all 8 models across OpenAI, Anthropic, Google, Meta, and DeepSeek using live metrics from <code>AI_Models</code> and <code>Performance_Metrics</code>.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card glass">
+            <div class="card-head">
+              <div>
+                <h2>Cost vs Quality Frontier</h2>
+                <p class="card-sub">Bubble size represents total prompts handled · colored by provider</p>
+              </div>
+              <div class="segmented" id="scatterXToggle">
+                <button class="seg-btn active" data-x="cost">Cost / 1K</button>
+                <button class="seg-btn" data-x="latency">Avg Latency</button>
+              </div>
+            </div>
+            <div id="chartScatter" class="chart-box chart-tall"></div>
+          </article>
+
+          <article class="card glass">
+            <div class="card-head">
+              <div>
+                <h2>Provider Share &amp; Efficiency</h2>
+                <p class="card-sub">Responses, spend &amp; latency grouped by AI provider</p>
+              </div>
+            </div>
+            <div id="chartProviders" class="chart-box chart-tall"></div>
+          </article>
+        </div>
+
+        <div class="models-grid" id="modelsCards"></div>
+      </section>
+
+      <!-- ==================== SQL EXPLORER TAB ==================== -->
+      <section id="tab-explorer" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Interactive View Simulator</div>
+            <h1>SQL Views <span class="gradient-text">Live Explorer</span></h1>
+            <p class="hero-desc">Browse the exact output of all 6 SQL Server views defined in <code>04_Views.sql</code>, complete with search, sorting, row inspection, and copyable T-SQL.</p>
+          </div>
+        </div>
+
+        <div class="view-pills" id="viewPills"></div>
+
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <h2 id="activeViewTitle">vw_PromptAnalytics</h2>
+              <p class="card-sub" id="activeViewMeta"></p>
+            </div>
+            <div class="table-controls">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input id="viewSearch" type="text" placeholder="Search rows..." />
+              </div>
+              <button id="toggleViewSql" class="btn-outline" type="button">Show T-SQL</button>
+              <button id="exportCsvBtn" class="btn-ghost" type="button">Export CSV</button>
+            </div>
+          </div>
+
+          <div id="viewSqlDrawer" class="sql-drawer hidden">
+            <div class="sql-drawer-head">
+              <span class="mono-label">T-SQL Definition · 04_Views.sql</span>
+              <button class="btn-copy" data-copy-target="activeViewSqlCode" type="button">Copy SQL</button>
+            </div>
+            <pre><code id="activeViewSqlCode" class="sql-code"></code></pre>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table sortable" id="viewDataTable"></table>
+          </div>
+          <div class="table-footer">
+            <span id="viewRowInfo" class="muted-sm"></span>
+            <div class="pagination" id="viewPagination"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCHEMA & OBJECTS TAB ==================== -->
+      <section id="tab-schema" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Relational Architecture</div>
+            <h1>Schema Map &amp; <span class="gradient-text">Database Objects</span></h1>
+            <p class="hero-desc">Explore the normalized 10-table ER diagram with interactive foreign key highlighting, plus all stored procedures, functions, triggers, indexes, and 40 analytical queries.</p>
+          </div>
+        </div>
+
+        <article class="card glass">
+          <div class="card-head">
+            <div>
+              <h2>Normalized Entity-Relationship Map</h2>
+              <p class="card-sub">Hover or click any table to highlight relationships and preview its columns &amp; sample rows</p>
+            </div>
+            <span class="badge-subtle">LLM_Prompt_Performance_Analytics</span>
+          </div>
+          <div class="er-container">
+            <svg id="erSvg" class="er-svg" viewBox="0 0 1120 505" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+          <div id="erInspector" class="er-inspector hidden"></div>
+        </article>
+
+        <article class="card glass">
+          <div class="card-head">
+            <div>
+              <h2>Programmable Objects &amp; Query Library</h2>
+              <p class="card-sub">Directly parsed from the repository's T-SQL scripts</p>
+            </div>
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input id="objSearch" type="text" placeholder="Filter objects or SQL..." />
+            </div>
+          </div>
+
+          <div class="obj-tabs" id="objTabs">
+            <button class="seg-btn active" data-obj="queries">Analytical Queries <span>40</span></button>
+            <button class="seg-btn" data-obj="procedures">Stored Procedures <span>5</span></button>
+            <button class="seg-btn" data-obj="functions">Functions <span>5</span></button>
+            <button class="seg-btn" data-obj="triggers">Triggers <span>5</span></button>
+            <button class="seg-btn" data-obj="indexes">Indexes <span>6</span></button>
+          </div>
+
+          <div id="objectsList" class="objects-grid"></div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>
+        <strong>LLM Prompt Performance Analytics</strong> — Built with Microsoft SQL Server 2022 &amp; T-SQL
+      </div>
+      <div>
+        Author: <strong>Sweta Das</strong> · MCA Graduate · <span class="muted">Live Visual Dashboard</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-over Prompt Detail Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="detailDrawer" class="detail-drawer hidden" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow" id="drawerEyebrow">PROMPT #1</span>
+        <h3 id="drawerTitle">Prompt Detail</h3>
+      </div>
+      <button id="drawerClose" class="icon-btn" aria-label="Close drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <!-- Floating Tooltip -->
+  <div id="chartTooltip" class="chart-tooltip hidden" role="tooltip"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
